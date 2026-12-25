@@ -1,21 +1,17 @@
-# fly.toml app configuration file generated for lavalink-ttmhhq on 2026-12-25T20:21:25Z
-#
-# See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
+app = "nama-app-kamu"
+primary_region = "sin"
 
-app = 'lavalink-ttmhhq'
-primary_region = 'sin'
-
-[build]
-[http_service]
+[[services]]
+  protocol = "tcp"
   internal_port = 2333
-  force_https = true
   auto_stop_machines = false
   auto_start_machines = true
-  min_machines_running = 0
-  processes = ['app']
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls"]
 
 [[vm]]
-  memory = '1gb'
-  cpu_kind = 'shared'
-  cpus = 1
+  size = "shared-cpu-1x"
+  memory = "512mb"
